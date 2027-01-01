@@ -1,4 +1,4 @@
-name: Render paralel POV Nekat Merantau Part 1 (voice Google, tanpa backsound, SFX diegetik)
+name: Render paralel POV Nekat Merantau Part 1 PERBAIKAN subtitle tanpa name tag (voice Google, tanpa backsound, SFX diegetik)
 on:
   workflow_dispatch:
 permissions:
@@ -23,8 +23,8 @@ jobs:
       - name: Siapkan paket (zip bila ada, kalau tidak pakai isi repo)
         run: |
           set -eux
-          if [ -f render-pov-nekat-merantau-part1-paket.zip ]; then unzip -q -o render-pov-nekat-merantau-part1-paket.zip; fi
-          ls -la; test -f render.mjs; test -f film.json; test -d web
+          if [ -f render-pov-nekat-merantau-part1-paket-perbaikan.zip ]; then unzip -q -o render-pov-nekat-merantau-part1-paket-perbaikan.zip; fi
+          ls -la; test -f render.mjs; test -f film.json; test -d web; test -f web/subs.json; grep -q "8fd3ff" web/subs.json; ! grep -rq "tagJaka" web/story.js web/world.js
       - name: Pasang Chrome dan ffmpeg
         run: |
           set -eux
@@ -72,7 +72,7 @@ jobs:
       - name: Siapkan audio + film.json (zip bila ada, kalau tidak pakai isi repo)
         run: |
           set -eux
-          if [ -f render-pov-nekat-merantau-part1-paket.zip ]; then unzip -q -o render-pov-nekat-merantau-part1-paket.zip audio.m4a film.json; fi
+          if [ -f render-pov-nekat-merantau-part1-paket-perbaikan.zip ]; then unzip -q -o render-pov-nekat-merantau-part1-paket-perbaikan.zip audio.m4a film.json; fi
           ls -lh audio.m4a film.json
       - uses: actions/download-artifact@v4
         with:
@@ -101,12 +101,12 @@ jobs:
           set -eux
           if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
           mkdir -p output
-          ffmpeg -y -framerate 30 -i frame-semua/%04d.jpg -i audio.m4a -c:v libx264 -pix_fmt yuv420p -r 30 -c:a copy -shortest output/pov-nekat-merantau-part1-1080x1920.mp4
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 output/pov-nekat-merantau-part1-1080x1920.mp4
+          ffmpeg -y -framerate 30 -i frame-semua/%04d.jpg -i audio.m4a -c:v libx264 -pix_fmt yuv420p -r 30 -c:a copy -shortest output/pov-nekat-merantau-part1-perbaikan-1080x1920.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 output/pov-nekat-merantau-part1-perbaikan-1080x1920.mp4
       - name: Upload video final paralel
         uses: actions/upload-artifact@v4
         with:
-          name: video-pov-nekat-merantau-part1-1080x1920
+          name: video-pov-nekat-merantau-part1-perbaikan-1080x1920
           path: output/*.mp4
           if-no-files-found: error
           retention-days: 14
